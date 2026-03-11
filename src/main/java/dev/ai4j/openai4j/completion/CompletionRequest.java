@@ -1,5 +1,6 @@
 package dev.ai4j.openai4j.completion;
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -56,6 +57,8 @@ public final class CompletionRequest {
     private final Map<String, Integer> logitBias;
     @JsonProperty
     private final String user;
+    @JsonProperty
+    private final Map<String, Object> customParameters;
 
     private CompletionRequest(Builder builder) {
         this.model = builder.model;
@@ -75,6 +78,7 @@ public final class CompletionRequest {
         this.bestOf = builder.bestOf;
         this.logitBias = builder.logitBias;
         this.user = builder.user;
+        this.customParameters = builder.customParameters;
     }
 
     public String model() {
@@ -145,6 +149,11 @@ public final class CompletionRequest {
         return user;
     }
 
+    @JsonAnyGetter
+    public Map<String, Object> customParameters() {
+        return customParameters;
+    }
+
     @Override
     public boolean equals(Object another) {
         if (this == another) return true;
@@ -169,7 +178,8 @@ public final class CompletionRequest {
                 && Objects.equals(frequencyPenalty, another.frequencyPenalty)
                 && Objects.equals(bestOf, another.bestOf)
                 && Objects.equals(logitBias, another.logitBias)
-                && Objects.equals(user, another.user);
+                && Objects.equals(user, another.user)
+                && Objects.equals(customParameters, another.customParameters);
     }
 
     @Override
@@ -192,6 +202,7 @@ public final class CompletionRequest {
         h += (h << 5) + Objects.hashCode(bestOf);
         h += (h << 5) + Objects.hashCode(logitBias);
         h += (h << 5) + Objects.hashCode(user);
+        h += (h << 5) + Objects.hashCode(customParameters);
         return h;
     }
 
@@ -215,6 +226,7 @@ public final class CompletionRequest {
                 + ", bestOf=" + bestOf
                 + ", logitBias=" + logitBias
                 + ", user=" + user
+                + ", customParameters=" + customParameters
                 + "}";
     }
 
@@ -244,6 +256,7 @@ public final class CompletionRequest {
         private Integer bestOf;
         private Map<String, Integer> logitBias;
         private String user;
+        private Map<String, Object> customParameters;
 
         private Builder() {
         }
@@ -266,6 +279,7 @@ public final class CompletionRequest {
             bestOf(request.bestOf);
             logitBias(request.logitBias);
             user(request.user);
+            customParameters(request.customParameters);
             return this;
         }
 
@@ -359,6 +373,13 @@ public final class CompletionRequest {
 
         public Builder user(String user) {
             this.user = user;
+            return this;
+        }
+
+        public Builder customParameters(Map<String, Object> customParameters) {
+            if (customParameters != null) {
+                this.customParameters = unmodifiableMap(customParameters);
+            }
             return this;
         }
 

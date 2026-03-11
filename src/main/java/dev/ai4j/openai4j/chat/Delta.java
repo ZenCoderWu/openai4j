@@ -23,6 +23,10 @@ public final class Delta {
     @JsonProperty
     private final String content;
     @JsonProperty
+    private final String reasoningContent;
+    @JsonProperty
+    private final String reasoning;
+    @JsonProperty
     private final List<ToolCall> toolCalls;
     @JsonProperty
     @Deprecated
@@ -33,6 +37,8 @@ public final class Delta {
         this.content = builder.content;
         this.toolCalls = builder.toolCalls;
         this.functionCall = builder.functionCall;
+        this.reasoningContent = builder.reasoningContent;
+        this.reasoning = builder.reasoning;
     }
 
     public Role role() {
@@ -41,6 +47,14 @@ public final class Delta {
 
     public String content() {
         return content;
+    }
+
+    public String reasoningContent() {
+        return reasoningContent;
+    }
+
+    public String reasoning() {
+        return reasoning;
     }
 
     public List<ToolCall> toolCalls() {
@@ -62,6 +76,8 @@ public final class Delta {
     private boolean equalTo(Delta another) {
         return Objects.equals(role, another.role)
                 && Objects.equals(content, another.content)
+                && Objects.equals(reasoningContent, another.reasoningContent)
+                && Objects.equals(reasoning, another.reasoning)
                 && Objects.equals(toolCalls, another.toolCalls)
                 && Objects.equals(functionCall, another.functionCall);
     }
@@ -71,6 +87,8 @@ public final class Delta {
         int h = 5381;
         h += (h << 5) + Objects.hashCode(role);
         h += (h << 5) + Objects.hashCode(content);
+        h += (h << 5) + Objects.hashCode(reasoningContent);
+        h += (h << 5) + Objects.hashCode(reasoning);
         h += (h << 5) + Objects.hashCode(toolCalls);
         h += (h << 5) + Objects.hashCode(functionCall);
         return h;
@@ -81,6 +99,8 @@ public final class Delta {
         return "Delta{"
                 + "role=" + role
                 + ", content=" + content
+                + ", reasoningContent=" + reasoningContent
+                + ", reasoning=" + reasoning
                 + ", toolCalls=" + toolCalls
                 + ", functionCall=" + functionCall
                 + "}";
@@ -97,6 +117,8 @@ public final class Delta {
 
         private Role role;
         private String content;
+        private String reasoningContent;
+        private String reasoning;
         private List<ToolCall> toolCalls;
         @Deprecated
         private FunctionCall functionCall;
@@ -111,6 +133,14 @@ public final class Delta {
 
         public Builder content(String content) {
             this.content = content;
+            return this;
+        }
+        public Builder reasoningContent(String reasoningContent) {
+            this.reasoningContent = reasoningContent;
+            return this;
+        }
+        public Builder reasoning(String reasoning) {
+            this.reasoning = reasoning;
             return this;
         }
 

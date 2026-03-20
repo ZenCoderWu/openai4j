@@ -1,9 +1,6 @@
 package dev.ai4j.openai4j.completion;
 
-import com.fasterxml.jackson.annotation.JsonAnyGetter;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.*;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
@@ -58,6 +55,7 @@ public final class CompletionRequest {
     @JsonProperty
     private final String user;
     @JsonProperty
+    @JsonIgnore
     private final Map<String, Object> customParameters;
 
     private CompletionRequest(Builder builder) {

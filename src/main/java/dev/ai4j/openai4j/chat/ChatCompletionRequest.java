@@ -76,6 +76,7 @@ public final class ChatCompletionRequest {
     private final FunctionCall functionCall;
 
     @JsonProperty
+    @JsonIgnore
     private final Map<String, Object> customParameters;
 
     private ChatCompletionRequest(Builder builder) {
